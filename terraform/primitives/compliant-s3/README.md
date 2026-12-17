@@ -1,0 +1,1 @@
+This module creates a single AWS S3 bucket that enforces five NIST SP 800-53 controls: SC-28 (AES-256 encryption at rest), AU-3 and AU-6 (access logging to a separate, encrypted log bucket), CM-6 (required compliance tags and versioning), and AC-3 (all four public access blocks enabled). Evidence of each control is captured as JSON in evidence/lab-2-3/.
