@@ -1,0 +1,138 @@
+{
+  "component-definition": {
+    "uuid": "ac1dbdee-268f-4c52-8875-805bce85a255",
+    "metadata": {
+      "title": "compliant-s3 module v1",
+      "last-modified": "2026-12-31T00:30:00.000000+00:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "provider",
+          "title": "Provider"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "add064e3-58fe-475f-b945-c0deec547ba5",
+          "type": "organization",
+          "name": "joanna-grc"
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "9c7d5cd4-bf9f-4710-87c4-783263f05e06",
+        "type": "software",
+        "title": "compliant-s3",
+        "description": "Reusable Terraform pattern for an AWS S3 primary bucket plus a dedicated access-log bucket. Hardcodes server-side encryption, versioning, public access block, access logging, and required compliance tags.",
+        "purpose": "Provide a compliant-by-default S3 primitive that any team can adopt with three lines of consumer Terraform.",
+        "responsible-roles": [
+          {
+            "role-id": "provider",
+            "party-uuids": [
+              "add064e3-58fe-475f-b945-c0deec547ba5"
+            ]
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "07d1bd38-e4aa-4658-8afe-00a37a81e12c",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "Implementation of NIST 800-53 Rev 5 controls satisfied by this module.",
+            "implemented-requirements": [
+              {
+                "uuid": "7e7d0ddb-b685-4128-aabf-ebdc81e81b74",
+                "control-id": "sc-28",
+                "description": "AES-256 server-side encryption is enforced via aws_s3_bucket_server_side_encryption_configuration. Hardcoded; consumers cannot override.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.primary"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "s3://cgep-lab-grc-evidence-vault-a46f1536/runs/50661590456/evidence-50661590456-7529810c17e51b0eca7fc66048bbe415fab8eada.tar.gz",
+                    "text": "Signed pipeline bundle containing terraform plan.json."
+                  }
+                ]
+              },
+              {
+                "uuid": "a442b745-8ed7-400b-8e5a-89064c8b1f62",
+                "control-id": "ac-3",
+                "description": "All four S3 public access block settings are enabled via aws_s3_bucket_public_access_block, so bucket policies and ACLs cannot grant public access.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_public_access_block.primary"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "s3://cgep-lab-grc-evidence-vault-a46f1536/runs/50661590456/evidence-50661590456-7529810c17e51b0eca7fc66048bbe415fab8eada.tar.gz",
+                    "text": "Signed pipeline bundle containing terraform plan.json."
+                  }
+                ]
+              },
+              {
+                "uuid": "5243ed0b-eb02-4c63-b229-887fa9bf5501",
+                "control-id": "au-3",
+                "description": "Server access logging sends a record of every request to the primary bucket to the dedicated log bucket via aws_s3_bucket_logging.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_logging.primary"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "s3://cgep-lab-grc-evidence-vault-a46f1536/runs/50661590456/evidence-50661590456-7529810c17e51b0eca7fc66048bbe415fab8eada.tar.gz",
+                    "text": "Signed pipeline bundle containing terraform plan.json."
+                  }
+                ]
+              },
+              {
+                "uuid": "477580ee-0e42-47c4-b36b-0920ba9e004b",
+                "control-id": "cm-6",
+                "description": "Required compliance tags (Project, Environment, ManagedBy, ComplianceScope) are applied to every taggable resource via the AWS provider's default_tags block.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "provider.aws.default_tags"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "s3://cgep-lab-grc-evidence-vault-a46f1536/runs/50661590456/evidence-50661590456-7529810c17e51b0eca7fc66048bbe415fab8eada.tar.gz",
+                    "text": "Signed pipeline bundle containing terraform plan.json."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
