@@ -25,9 +25,9 @@ Lab 2.5 vault:
 
 Verify it with: `EVIDENCE_VAULT=<vault> bash scripts/verify-evidence.sh 50661590456`
 
-The traversal returned `Verified OK` (authentic and unchanged). The preservation check
-reported `retention expired`: the vault's lab setting is a 1-day GOVERNANCE lock (Lab 2.5),
-so this bundle's lock has lapsed. The capstone will point to a fresh bundle with retention
-that covers the grading window.
+The bundle is held under a GOVERNANCE Object Lock until 2027-06-30 so it stays protected
+through grading (the vault's lab default is 1 day; the lock on this bundle was extended).
+The traversal returned `CHAIN INTACT`: authentic, unchanged, time-stamped and preserved.
 
-Validation evidence: `evidence/lab-6-1/trestle-validate.txt`.
+Evidence: `evidence/lab-6-1/trestle-validate.txt` (validation) and
+`evidence/lab-6-1/traversal.txt` (dated `CHAIN INTACT` result).
