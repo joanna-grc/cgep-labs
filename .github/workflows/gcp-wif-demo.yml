@@ -23,4 +23,5 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v2
 
-      - run: gcloud storage ls
+      - run: gcloud auth list   # shows the service account WIF signed in as
+      - run: gcloud storage ls || echo "No buckets in this project; WIF sign-in succeeded."

@@ -26,3 +26,8 @@ The Rego policies from Labs 3.3 and 3.4 are detective by comparison: they catch 
 
 - `evidence/lab-5-4/iam-policy.json`: Data Access log configuration (`auditConfigs`).
 - `.github/workflows/gcp-wif-demo.yml`: authenticates through WIF, with no service account key in the repo.
+
+Note: the guide's last step, `gcloud storage ls`, exits with an error when the project has
+no buckets ("matched no objects"), even though WIF sign-in succeeded. The workflow adds
+`gcloud auth list` to show the federated identity and lets `gcloud storage ls` report an
+empty project instead of failing.
